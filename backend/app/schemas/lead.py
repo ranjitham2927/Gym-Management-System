@@ -1,0 +1,37 @@
+from pydantic import BaseModel, Field, EmailStr
+from typing import Optional, Literal
+from datetime import datetime
+
+
+class LeadBase(BaseModel):
+    name: str = Field(..., min_length=1, max_length=255)
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = Field(None, max_length=20)
+    gender: Optional[Literal["Male", "Female", "Other"]] = None
+    lead_through: Optional[str] = Field(None, max_length=100)
+    assigned_staff: Optional[str] = None
+    follow_up_date: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    status: Optional[Literal["New", "Contacted", "Converted", "Lost"]] = "New"
+
+
+class LeadCreate(LeadBase):
+    pass
+
+
+class LeadUpdate(BaseModel):
+    name: Optional[str] = Field(None, min_length=1, max_length=255)
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = Field(None, max_length=20)
+    gender: Optional[Literal["Male", "Female", "Other"]] = None
+    lead_through: Optional[str] = Field(None, max_length=100)
+    assigned_staff: Optional[str] = None
+    follow_up_date: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    status: Optional[Literal["New", "Contacted", "Converted", "Lost"]] = None
+
+
+class LeadResponse(LeadBase):
+    id: str
+    created_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
